@@ -1,0 +1,111 @@
+
+// MI EXPRESION
+Load tweniuan
+JnS PUSH
+Load seven
+JnS PUSH
+JnS MUL
+Load two 
+JnS PUSH
+JnS DIV
+Load zirtytwo
+JnS PUSH
+Load three
+JnS PUSH
+JnS MUL
+JnS SUB
+// Mostrar 21 * 7 / 2 - 32 * 3
+JnS POP
+Output
+Halt
+
+
+PUSH, HEX 00 // direccion de retorno
+StoreI SP
+Load SP
+Add one 
+Store SP
+JumpI PUSH // volver con la direccion de retorno
+
+POP, HEX 00
+Load SP
+Subt one
+Store SP
+LoadI SP
+// StoreI SX
+JumpI POP
+SUM, HEX 00
+JnS POP
+Store SY
+JnS POP
+Store SX
+Add SY
+JnS PUSH
+JumpI SUM
+SUB, HEX 00
+Jns POP
+Store SY
+JnS POP
+Store SX
+Subt SY
+JnS PUSH
+JumpI SUB
+MUL, HEX 00
+JnS POP
+Store SY
+JnS POP
+Store SX
+Load nil
+Store S_AC
+MUL_INTS, Load SY 
+Skipcond 0C00
+Jump FIN_MUL_INTS
+Subt one
+Store SY
+Load S_AC
+Add SX
+Store S_AC
+Jump MUL_INTS
+FIN_MUL_INTS, Load S_AC
+JnS PUSH
+JumpI MUL
+DIV, HEX 00
+JnS POP
+Store SY
+JnS POP
+Store SX
+Load nil
+Store S_AC
+DIV_NATURALES, Load SX
+Subt SY
+SkipCond 800
+Jump FIN_DIV
+Jump DIV_RECU
+DIV_RECU, Load S_AC 
+Add one
+Store S_AC
+Load SX
+Subt SY
+Store SX
+Jump DIV_NATURALES
+FIN_DIV, SkipCond  400
+Jump TERMINAR
+Jump RESTO_CERO
+RESTO_CERO, Load S_AC
+Add one 
+Store S_AC
+TERMINAR, Load S_AC
+JnS PUSH
+JumpI DIV
+nil, HEX 00
+one, DEC 01
+two, DEC 02
+three, DEC 03
+four, DEC 04
+seven, DEC 07
+tweniuan, DEC 21
+zirtytwo, DEC 32
+SP, HEX FF0
+SX, DEC 00
+SY, DEC 00
+S_AC, DEC 00
